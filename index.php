@@ -1,6 +1,8 @@
 <?php
 
+require_once "verificarLogin.php";
 require_once "ProdutoDAO.php";
+
 
 // Cria um objeto da classe ProdutoDAO
 $produto = new ProdutoDAO();
@@ -23,6 +25,12 @@ $informacoesProdutos = $produto->listar();
     <title>Informações Produtos</title>
 </head>
 <body>
+    <h1>Olá, <?=$_SESSION['nome']?></h1>
+    <br>
+    <form action="sair.php">
+        <button type="submit">Sair</button>
+    </form>
+    <hr>
     <h1>Produtos Cadastrados</h1>
 
     <table border="1">
